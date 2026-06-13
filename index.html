@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerbang Diraja Kesultanan Johor-Riau - KSSM Sejarah Tingkatan 2</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Marcellus & Cinzel for Royal Malay feel, Plus Jakarta Sans for high-readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Marcellus&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        royal: ['Marcellus', 'serif'],
+                        decorative: ['Cinzel Decorative', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: {
+                            deepest: '#030712', // Dark outer space
+                            dark: '#050c1e',    // Rich royal blue black
+                            navy: '#0b1633',    // Pure royal navy
+                            glass: 'rgba(11, 22, 51, 0.7)',
+                            accent: '#1e3066',  // Soft indigo accents
+                            gold: '#f3c64f',    // Shimmering Golden Yellow
+                            goldlight: '#ffe082', // Bright reflective gold
+                            cream: '#faf6e8',   // Royal ivory
+                            white: '#f8fafc',
+                        }
+                    },
+                    boxShadow: {
+                        goldglow: '0 0 25px rgba(243, 198, 79, 0.35)',
+                        goldring: '0 0 10px rgba(243, 198, 79, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #f3c64f, #9a731c);
+            border-radius: 5px;
+            border: 2px solid #030712;
+        }
+
+        /* 3D Flip Card */
+        .perspective-1200 {
+            perspective: 1200px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Royal wave & Arabesque Background Theme */
+        .bg-istana-wave {
+            background-color: #050c1e;
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(243, 198, 79, 0.05) 15%, transparent 16%),
+                radial-gradient(circle at 100% 100%, rgba(30, 48, 102, 0.2) 20%, transparent 21%),
+                radial-gradient(circle at 50% 50%, rgba(243, 198, 79, 0.02) 25%, transparent 26%);
+            background-size: 80px 80px, 120px 120px, 160px 160px;
+        }
+
+        /* Ship sailing custom keyframe animation */
+        @keyframes gentle-sail {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+        }
+        .animate-sail {
+            animation: gentle-sail 6s infinite ease-in-out;
+        }
+
+        /* Shimmer background effect */
+        .royal-glow-border {
+            background: linear-gradient(90deg, #f3c64f, #9a731c, #ffe082, #f3c64f);
+            background-size: 300% 100%;
+            animation: border-shimmer 6s infinite linear;
+        }
+        @keyframes border-shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+    </style>
+</head>
+<body class="bg-istana-wave text-royal-white font-sans min-h-screen flex flex-col selection:bg-royal-gold selection:text-royal-deepest overflow-x-hidden">
+
+    <!-- Toast Notification Popup -->
+    <div id="custom-toast" class="fixed top-5 right-5 z-[9999] transform translate-y-[-100px] opacity-0 transition-all duration-500 ease-out max-w-sm w-full bg-royal-navy/95 border-2 border-royal-gold p-4 rounded-2xl shadow-goldglow flex items-center gap-3 backdrop-blur-md">
+        <div id="toast-icon-wrapper" class="w-10 h-10 rounded-xl flex items-center justify-center bg-royal-gold/10 text-royal-gold">
+            <i class="fa-solid fa-bell"></i>
+        </div>
+        <div>
+            <h4 id="toast-title" class="font-royal font-bold text-sm text-royal-gold uppercase tracking-wider">Titah Diraja</h4>
+            <p id="toast-message" class="text-xs text-slate-300 mt-0.5 font-medium">Sistem sedang sedia.</p>
+        </div>
+    </div>
+
+    <!-- Brand Banner & Navigation -->
+    <header class="border-b-2 border-royal-gold/30 bg-royal-dark/90 backdrop-blur-xl sticky top-0 z-50">
+        <!-- Shimmering Top Accent Line -->
+        <div class="h-1 royal-glow-border w-full"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row items-center justify-between gap-4">
+            <!-- Brand & Emblems -->
+            <div class="flex items-center gap-4">
+                <div class="p-3 bg-gradient-to-br from-royal-gold to-amber-600 text-royal-deepest rounded-2xl font-black shadow-lg shadow-royal-gold/10 flex items-center justify-center relative group overflow-hidden">
+                    <span class="font-decorative text-xl tracking-widest relative z-10">KJR</span>
+                    <span class="absolute inset-0 bg-white/20 transform scale-0 group-hover:scale-150 rounded-full transition-transform duration-500"></span>
+                </div>
+                <div>
+                    <h1 class="font-royal text-xl md:text-2xl font-black tracking-wide text-royal-gold flex items-center gap-2">
+                        <span>PORTAL DIRAJA JOHOR-RIAU</span>
+                        <span class="text-[10px] px-2.5 py-0.5 bg-royal-accent border border-royal-gold/40 text-white rounded-full font-sans font-bold tracking-wider">KSSM F2</span>
+                    </h1>
+                    <p class="text-[10px] md:text-xs text-slate-300 font-medium tracking-wide flex items-center gap-1.5">
+                        <i class="fa-solid fa-scroll text-royal-gold"></i>
+                        <span>Bab 6: Penerokaan Era Kedaulatan, Ekonomi & Persuratan (Rujukan: SEJARAH F2 (1)-65-75.pdf)</span>
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Beautiful Sleek Navigation Menu -->
+            <nav class="flex flex-wrap items-center justify-center bg-royal-navy/80 p-1.5 rounded-2xl border border-royal-gold/25 gap-1 shadow-goldring max-w-full overflow-x-auto">
+                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2 bg-royal-gold text-royal-deepest shadow-md">
+                    <i class="fa-solid fa-crown"></i> Utama
+                </button>
+                <button onclick="switchTab('garis-masa')" id="tab-garis-masa" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-history"></i> Garis Masa
+                </button>
+                <button onclick="switchTab('peta')" id="tab-peta" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-compass"></i> Peta Pengaruh
+                </button>
+                <button onclick="switchTab('kad-imbas')" id="tab-kad-imbas" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-book-open"></i> Kad Istilah
+                </button>
+                <button onclick="switchTab('padanan')" id="tab-padanan" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-arrows-spin"></i> Padanan Tokoh
+                </button>
+                <button onclick="switchTab('seret-lepas')" id="tab-seret-lepas" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-filter"></i> Isih Fakta
+                </button>
+                <button onclick="switchTab('kuiz')" id="tab-kuiz" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-shield"></i> Kuiz DiRaja
+                </button>
+                <button onclick="switchTab('kbat')" id="tab-kbat" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-brain"></i> Esei KBAT
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 relative">
+
+        <!-- Glowing Ambient Lights in corners -->
+        <div class="absolute top-20 left-10 w-96 h-96 bg-royal-gold/5 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-royal-accent/20 rounded-full blur-[150px] pointer-events-none"></div>
+
+        <!-- ================= TABS SECTION 0: UTAMA (DASHBOARD) ================= -->
+        <section id="view-dashboard" class="tab-view space-y-8 animate-fade">
+            
+            <!-- Glassmorphic Elegant Hero Banner -->
+            <div class="relative bg-gradient-to-br from-royal-navy via-royal-dark to-royal-deepest border-2 border-royal-gold/40 rounded-3xl p-8 md:p-12 shadow-goldglow overflow-hidden">
+                <div class="absolute top-0 right-0 p-12 opacity-10 pointer-events-none hidden md:block animate-sail">
+                    <i class="fa-solid fa-anchor text-[220px] text-royal-gold"></i>
+                </div>
+                
+                <!-- Stylized Background Arabesque Mesh -->
+                <div class="absolute inset-0 opacity-10 pointer-events-none">
+                    <svg class="w-full h-full text-royal-gold" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path d="M0,50 Q25,30 50,50 T100,50" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                        <path d="M0,30 Q25,10 50,30 T100,30" fill="none" stroke="currentColor" stroke-width="0.3"/>
+                        <path d="M0,70 Q25,50 50,70 T100,70" fill="none" stroke="currentColor" stroke-width="0.3"/>
+                    </svg>
+                </div>
+
+                <div class="relative z-10 max-w-3xl space-y-5">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-royal-gold/10 border border-royal-gold/40 text-royal-gold rounded-full text-[10px] font-bold uppercase tracking-widest">
+                        <i class="fa-solid fa-certificate text-royal-gold"></i> Kedaulatan Warisan Melayu-Riau
+                    </span>
+                    <h2 class="text-4xl md:text-6xl font-royal font-black tracking-wide text-white leading-tight">
+                        Mahkota Gemilang <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-royal-gold to-yellow-600">Kesultanan Johor-Riau</span>
+                    </h2>
+                    <p class="text-xs md:text-sm text-slate-300 leading-relaxed font-medium">
+                        Platform digital interaktif abad ke-21 ini dibina khusus berdasarkan naskhah dokumen <strong>SEJARAH F2 (1)-65-75.pdf</strong>. Terokai kepintaran diplomasi menghadapi ancaman Portugis, pengasasan pusat ketahanan di sepanjang Sungai Johor, kemakmuran perdagangan bebas, serta ketinggian nilai tamadun menerusi manuskrip agung *Sulalatus Salatin*.
+                    </p>
+                    <div class="pt-4 flex flex-wrap gap-4">
+                        <button onclick="switchTab('garis-masa')" class="px-6 py-3 bg-gradient-to-r from-royal-gold to-amber-500 hover:from-royal-goldlight hover:to-amber-400 text-royal-deepest font-bold rounded-2xl shadow-lg shadow-royal-gold/20 transition-all duration-300 flex items-center gap-2 text-xs">
+                            <i class="fa-solid fa-play"></i> Mulakan Kembara Sejarah
+                        </button>
+                        <a href="#progres-section" class="px-6 py-3 bg-royal-navy/80 border border-royal-gold/30 text-royal-gold hover:text-white hover:border-white font-semibold rounded-2xl transition-all duration-300 text-xs flex items-center gap-2 backdrop-blur-md">
+                            <i class="fa-solid fa-chart-line"></i> Analisis Prestasi
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Analytics Dashboard -->
+            <div id="progres-section" class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Progress Circular Indicator -->
+                <div class="bg-royal-navy/40 border border-royal-gold/20 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-goldring backdrop-blur-md hover:border-royal-gold/40 transition duration-300">
+                    <span class="text-[10px] font-bold text-slate-300 tracking-widest uppercase mb-3"><i class="fa-solid fa-ring"></i> Kemajuan Umum</span>
+                    <div class="relative w-28 h-28 flex items-center justify-center">
+                        <svg class="w-full h-full transform -rotate-90">
+                            <circle cx="56" cy="56" r="45" stroke="#030712" stroke-width="8" fill="transparent" />
+                            <circle cx="56" cy="56" r="45" stroke="#f3c64f" stroke-width="8" fill="transparent" stroke-dasharray="282.7" stroke-dashoffset="282.7" id="dash-progress-ring" class="transition-all duration-1000 ease-out" />
+                        </svg>
+                        <div class="absolute text-xl font-royal font-black text-white" id="dash-progress-text">0%</div>
+                    </div>
+                    <span class="text-[9px] text-slate-400 mt-3 font-semibold">Layari setiap tab untuk melengkapkan pengembaraan diraja anda!</span>
+                </div>
+
+                <!-- Visited modules count -->
+                <div class="bg-royal-navy/40 border border-royal-gold/20 rounded-2xl p-6 flex flex-col justify-between shadow-goldring backdrop-blur-md hover:border-royal-gold/40 transition duration-300">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold text-slate-300 tracking-widest uppercase"><i class="fa-solid fa-bookmark"></i> Modul Terbuka</span>
+                        <span class="p-2.5 bg-royal-gold/10 text-royal-gold rounded-xl text-lg"><i class="fa-solid fa-flag"></i></span>
+                    </div>
+                    <div class="mt-4">
+                        <span class="text-3xl font-royal font-black text-white" id="dash-modules-count">0/7</span>
+                        <p class="text-[11px] text-slate-400 mt-1">Status lawatan ke semua seksyen pembelajaran.</p>
+                    </div>
+                    <div class="w-full bg-royal-dark h-1.5 rounded-full mt-3 overflow-hidden">
+                        <div id="dash-modules-bar" class="bg-gradient-to-r from-royal-gold to-amber-500 h-full w-0 transition-all duration-500"></div>
+                    </div>
+                </div>
+
+                <!-- Quiz score stats -->
+                <div class="bg-royal-navy/40 border border-royal-gold/20 rounded-2xl p-6 flex flex-col justify-between shadow-goldring backdrop-blur-md hover:border-royal-gold/40 transition duration-300">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold text-slate-300 tracking-widest uppercase"><i class="fa-solid fa-gamepad"></i> Latihan Kuiz</span>
+                        <span class="p-2.5 bg-emerald-500/10 text-emerald-400 rounded-xl text-lg"><i class="fa-solid fa-award"></i></span>
+                    </div>
+                    <div class="mt-4">
+                        <span class="text-3xl font-royal font-black text-white" id="dash-quiz-score">0 / 10</span>
+                        <p class="text-[11px] text-slate-400 mt-1" id="dash-quiz-feedback">Jawab soalan di tab 'Kuiz DiRaja'.</p>
+                    </div>
+                    <div class="w-full bg-royal-dark h-1.5 rounded-full mt-3 overflow-hidden">
+                        <div id="dash-quiz-bar" class="bg-emerald-500 h-full w-0 transition-all duration-500"></div>
+                    </div>
+                </div>
+
+                <!-- High-order thinking status -->
+                <div class="bg-royal-navy/40 border border-royal-gold/20 rounded-2xl p-6 flex flex-col justify-between shadow-goldring backdrop-blur-md hover:border-royal-gold/40 transition duration-300">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold text-slate-300 tracking-widest uppercase"><i class="fa-solid fa-pencil"></i> Esei KBAT</span>
+                        <span class="p-2.5 bg-blue-500/10 text-blue-400 rounded-xl text-lg"><i class="fa-solid fa-key"></i></span>
+                    </div>
+                    <div class="mt-4">
+                        <span class="text-3xl font-royal font-black text-white" id="dash-kbat-score">N/A</span>
+                        <p class="text-[11px] text-slate-400 mt-1" id="dash-kbat-feedback">Tulis analisis untuk dinilai enjin AI.</p>
+                    </div>
+                    <div class="w-full bg-royal-dark h-1.5 rounded-full mt-3 overflow-hidden">
+                        <div id="dash-kbat-bar" class="bg-blue-500 h-full w-0 transition-all duration-500"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Luxurious Infographic Badges -->
+            <div class="border border-royal-gold/20 rounded-2xl bg-royal-navy/20 p-6 space-y-4">
+                <h3 class="font-royal text-lg font-bold text-royal-gold flex items-center gap-2">
+                    <i class="fa-solid fa-gem"></i> Mercu Tanda Kegemilangan Kesultanan Johor-Riau
+                </h3>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-royal-dark/80 border border-royal-gold/10 rounded-xl p-4 text-center hover:border-royal-gold/40 transition duration-300 group shadow-sm">
+                        <span class="text-3xl block mb-2"><i class="fa-solid fa-shield-halved text-royal-gold group-hover:scale-110 transition duration-300"></i></span>
+                        <h4 class="font-royal font-bold text-sm text-white">Benteng Kota Kara</h4>
+                        <p class="text-[10px] text-slate-400 mt-1">Pagar pacang kayu kukuh setinggi 12 meter dilengkapi bedil bagi menyekat ancaman Portugis.</p>
+                    </div>
+                    <div class="bg-royal-dark/80 border border-royal-gold/10 rounded-xl p-4 text-center hover:border-royal-gold/40 transition duration-300 group shadow-sm">
+                        <span class="text-3xl block mb-2"><i class="fa-solid fa-file-invoice text-royal-gold group-hover:scale-110 transition duration-300"></i></span>
+                        <h4 class="font-royal font-bold text-sm text-white">Sulalatus Salatin</h4>
+                        <p class="text-[10px] text-slate-400 mt-1">Karya agung persuratan Melayu yang mengandungi asal-usul, silsilah raja-raja, dan adat istiadat.</p>
+                    </div>
+                    <div class="bg-royal-dark/80 border border-royal-gold/10 rounded-xl p-4 text-center hover:border-royal-gold/40 transition duration-300 group shadow-sm">
+                        <span class="text-3xl block mb-2"><i class="fa-solid fa-coins text-royal-gold group-hover:scale-110 transition duration-300"></i></span>
+                        <h4 class="font-royal font-bold text-sm text-white">Sistem Mata Wang</h4>
+                        <p class="text-[10px] text-slate-400 mt-1">Penggunaan mata wang emas (kupang), perak, dan timah sebagai bukti urus niaga entrepot yang sistematik.</p>
+                    </div>
+                    <div class="bg-royal-dark/80 border border-royal-gold/10 rounded-xl p-4 text-center hover:border-royal-gold/40 transition duration-300 group shadow-sm">
+                        <span class="text-3xl block mb-2"><i class="fa-solid fa-ship text-royal-gold group-hover:scale-110 transition duration-300"></i></span>
+                        <h4 class="font-royal font-bold text-sm text-white">Peranan Orang Laut</h4>
+                        <p class="text-[10px] text-slate-400 mt-1">Pengawal keselamatan marin yang setia, handal menunjuk arah di laut, dan menjadi pengayuh kapal perang.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TABS SECTION 1: GARIS MASA (TIMELINE) ================= -->
+        <section id="view-garis-masa" class="tab-view hidden space-y-8 animate-fade">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-royal-gold text-xs font-bold tracking-widest uppercase"><i class="fa-solid fa-clock-rotate-left"></i> Kronologi Kerajaan</span>
+                <h2 class="text-3xl font-royal text-white">Pusat Pemerintahan & Strategi Menghadapi Cabaran</h2>
+                <p class="text-slate-300 text-xs">Peta kepimpinan Johor-Riau sentiasa dinamik demi memastikan kemandirian dan keselamatan daripada ancaman musuh serantau. Klik fasa peristiwa untuk maklumat mendalam.</p>
+            </div>
+
+            <!-- Luxurious Vertical Timeline -->
+            <div class="relative max-w-4xl mx-auto py-10 px-4">
+                <!-- Golden Line -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-1 bg-gradient-to-b from-royal-gold via-royal-accent to-royal-gold h-full top-0"></div>
+
+                <div class="space-y-12">
+                    <!-- Event 1 -->
+                    <div class="flex flex-col md:flex-row items-center justify-between w-full relative group">
+                        <div class="w-full md:w-[45%] bg-royal-navy/70 border border-royal-gold/20 rounded-2xl p-5 hover:border-royal-gold transition duration-300 shadow-sm text-left md:text-right">
+                            <span class="bg-royal-gold/10 text-royal-gold text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-wider">Tahun 1528</span>
+                            <h4 class="text-lg font-royal font-bold text-white mt-2">Pengasasan Kota Kara (Pekan Tua)</h4>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">Diasaskan oleh Raja Ali (Sultan Alauddin Riayat Shah I) di tebing Sungai Johor. Dipilih kerana sungai dalam dan lebar memudahkan kemasukan kapal dagang, disokong pertahanan bukit-bukau.</p>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-royal-dark border-4 border-royal-gold flex items-center justify-center z-10 shadow-goldglow group-hover:scale-110 transition duration-300">
+                            <span class="text-[10px] text-royal-gold font-bold">1</span>
+                        </div>
+                        <div class="w-full md:w-[45%] hidden md:block"></div>
+                    </div>
+
+                    <!-- Event 2 -->
+                    <div class="flex flex-col md:flex-row items-center justify-between w-full relative group">
+                        <div class="w-full md:w-[45%] hidden md:block"></div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-royal-dark border-4 border-royal-gold flex items-center justify-center z-10 shadow-goldglow group-hover:scale-110 transition duration-300">
+                            <span class="text-[10px] text-royal-gold font-bold">2</span>
+                        </div>
+                        <div class="w-full md:w-[45%] bg-royal-navy/70 border border-royal-gold/20 rounded-2xl p-5 hover:border-royal-gold transition duration-300 shadow-sm">
+                            <span class="bg-royal-gold/10 text-royal-gold text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-wider">Tahun 1535</span>
+                            <h4 class="text-lg font-royal font-bold text-white mt-2">Pemindahan ke Kota Sayong (Pertahanan Sungai Sempit)</h4>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">Selepas Kota Kara dibakar Portugis, sultan berundur ke hulu sungai (Kota Sayong). Lokasi ini amat selamat kerana sungai yang berliku dan sempit menghalang pergerakan kapal perang besar Portugis.</p>
+                        </div>
+                    </div>
+
+                    <!-- Event 3 -->
+                    <div class="flex flex-col md:flex-row items-center justify-between w-full relative group">
+                        <div class="w-full md:w-[45%] bg-royal-navy/70 border border-royal-gold/20 rounded-2xl p-5 hover:border-royal-gold transition duration-300 shadow-sm text-left md:text-right">
+                            <span class="bg-royal-gold/10 text-royal-gold text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-wider">Tahun 1540</span>
+                            <h4 class="text-lg font-royal font-bold text-white mt-2">Membuka Kota Batu (Johor Lama)</h4>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">Pusat pemerintahan beralih ke Kota Batu (Tanjung Batu). Kedudukannya di muara sungai mempercepatkan urusan kapal dagang luar bertapak, sekaligus menguasai Selat Melaka.</p>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-royal-dark border-4 border-royal-gold flex items-center justify-center z-10 shadow-goldglow group-hover:scale-110 transition duration-300">
+                            <span class="text-[10px] text-royal-gold font-bold">3</span>
+                        </div>
+                        <div class="w-full md:w-[45%] hidden md:block"></div>
+                    </div>
+
+                    <!-- Event 4 -->
+                    <div class="flex flex-col md:flex-row items-center justify-between w-full relative group">
+                        <div class="w-full md:w-[45%] hidden md:block"></div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-royal-dark border-4 border-royal-gold flex items-center justify-center z-10 shadow-goldglow group-hover:scale-110 transition duration-300">
+                            <span class="text-[10px] text-royal-gold font-bold">4</span>
+                        </div>
+                        <div class="w-full md:w-[45%] bg-royal-navy/70 border border-royal-gold/20 rounded-2xl p-5 hover:border-royal-gold transition duration-300 shadow-sm">
+                            <span class="bg-royal-gold/10 text-royal-gold text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-wider">Tahun 1606 - 1641</span>
+                            <h4 class="text-lg font-royal font-bold text-white mt-2">Pakatan Johor-Belanda Menentang Portugis</h4>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">Menandatangani perjanjian di atas kapal Belanda *Oranje* bersama Admiral Cornelis Matelief de Jonge. Johor memberikan bantuan logistik besar-besaran sehingga berjaya menewaskan Portugis di Melaka pada 1641.</p>
+                        </div>
+                    </div>
+
+                    <!-- Event 5 -->
+                    <div class="flex flex-col md:flex-row items-center justify-between w-full relative group">
+                        <div class="w-full md:w-[45%] bg-royal-navy/70 border border-royal-gold/20 rounded-2xl p-5 hover:border-royal-gold transition duration-300 shadow-sm text-left md:text-right">
+                            <span class="bg-royal-gold/10 text-royal-gold text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-wider">Tahun 1722</span>
+                            <h4 class="text-lg font-royal font-bold text-white mt-2">Kebangkitan Riau & Opu Bugis Lima Bersaudara</h4>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">Raja Sulaiman berpakat dengan Daeng Merewah dan saudara-saudaranya bagi mengusir pencerobohan Raja Kechil. Bugis kemudian diiktiraf sebagai Yang di-Pertuan Muda di Riau.</p>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-royal-dark border-4 border-royal-gold flex items-center justify-center z-10 shadow-goldglow group-hover:scale-110 transition duration-300">
+                            <span class="text-[10px] text-royal-gold font-bold">5</span>
+                        </div>
+                        <div class="w-full md:w-[45%] hidden md:block"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TABS SECTION 2: PETA KAWASAN PENGARUH ================= -->
+        <section id="view-peta" class="tab-view hidden space-y-8 animate-fade">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-royal-gold text-xs font-bold tracking-widest uppercase"><i class="fa-solid fa-map-location-dot"></i> Analisis Geografi</span>
+                <h2 class="text-3xl font-royal text-white">Peta Maritim Kawasan Pengaruh Johor-Riau</h2>
+                <p class="text-slate-300 text-xs">Peta menunjukkan jaringan laluan maritim di sekitar Selat Melaka dan Selat Singapura. Klik pada nodus bertanda untuk meneroka kepentingan lokasi.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                <!-- SVG Map Board -->
+                <div class="lg:col-span-2 bg-royal-navy/50 border-2 border-royal-gold/30 rounded-3xl p-6 relative shadow-goldglow backdrop-blur-md">
+                    <h3 class="text-xs font-bold text-royal-gold uppercase mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-earth-asia"></i> Kawasan Pertahanan & Lalu Lintas Perdagangan
+                    </h3>
+                    
+                    <div class="relative w-full aspect-[16/10] bg-royal-dark/90 border border-royal-gold/15 rounded-2xl overflow-hidden flex items-center justify-center">
+                        <svg viewBox="0 0 800 500" class="w-full h-full text-royal-accent/40">
+                            <!-- Draw Semenanjung Tanah Melayu -->
+                            <path d="M120 0 L170 60 L140 140 L200 200 L240 280 L280 310 L340 330 L430 360 L410 385 L390 405 L310 360 L230 290 L150 230 L90 170 L50 110 Z" fill="currentColor" opacity="0.45" stroke="#ffe082" stroke-width="1" />
+                            <!-- Draw Sumatera -->
+                            <path d="M50 340 L110 300 L190 330 L260 370 L330 430 L290 490 L190 500 L110 460 L30 L400 Z" fill="currentColor" opacity="0.3" stroke="#ffe082" stroke-width="1" />
+                            <!-- Islands -->
+                            <circle cx="440" cy="390" r="15" fill="currentColor" opacity="0.4" stroke="#ffe082" stroke-width="0.8"/>
+                            <circle cx="480" cy="420" r="22" fill="currentColor" opacity="0.3" stroke="#ffe082" stroke-width="0.8"/>
+                            <!-- Flow Lines -->
+                            <path d="M130 200 Q260 300 420 375" fill="none" stroke="#f3c64f" stroke-width="2.5" stroke-dasharray="8,6" class="animate-pulse" />
+                        </svg>
+
+                        <!-- Hotspot: Sg Johor -->
+                        <button onclick="showMapDetail('johor')" class="absolute top-[68%] left-[49%] group flex items-center justify-center">
+                            <span class="absolute w-8 h-8 bg-amber-500 rounded-full animate-ping opacity-75"></span>
+                            <span class="relative w-5 h-5 bg-royal-gold rounded-full border-2 border-white shadow-md"></span>
+                            <span class="absolute bottom-6 bg-royal-dark border border-royal-gold text-royal-gold text-[9px] font-bold px-2.5 py-1 rounded shadow-lg group-hover:scale-105 transition-all uppercase whitespace-nowrap">Sungai Johor</span>
+                        </button>
+
+                        <!-- Hotspot: Riau -->
+                        <button onclick="showMapDetail('riau')" class="absolute top-[78%] left-[58%] group flex items-center justify-center">
+                            <span class="absolute w-8 h-8 bg-cyan-400 rounded-full animate-ping opacity-75"></span>
+                            <span class="relative w-5 h-5 bg-cyan-400 rounded-full border-2 border-white shadow-md"></span>
+                            <span class="absolute bottom-6 bg-royal-dark border border-cyan-400 text-cyan-400 text-[9px] font-bold px-2.5 py-1 rounded shadow-lg group-hover:scale-105 transition-all uppercase whitespace-nowrap">Kepulauan Riau</span>
+                        </button>
+
+                        <!-- Hotspot: Jambi -->
+                        <button onclick="showMapDetail('jambi')" class="absolute top-[86%] left-[34%] group flex items-center justify-center">
+                            <span class="absolute w-8 h-8 bg-red-500 rounded-full animate-ping opacity-75"></span>
+                            <span class="relative w-5 h-5 bg-red-500 rounded-full border-2 border-white shadow-md"></span>
+                            <span class="absolute bottom-6 bg-royal-dark border border-red-500 text-red-500 text-[9px] font-bold px-2.5 py-1 rounded shadow-lg group-hover:scale-105 transition-all uppercase whitespace-nowrap">Jambi</span>
+                        </button>
+
+                        <!-- Hotspot: Melaka -->
+                        <button onclick="showMapDetail('melaka')" class="absolute top-[53%] left-[28%] group flex items-center justify-center">
+                            <span class="absolute w-8 h-8 bg-purple-500 rounded-full animate-ping opacity-75"></span>
+                            <span class="relative w-5 h-5 bg-purple-400 rounded-full border-2 border-white shadow-md"></span>
+                            <span class="absolute bottom-6 bg-royal-dark border border-purple-400 text-purple-400 text-[9px] font-bold px-2.5 py-1 rounded shadow-lg group-hover:scale-105 transition-all uppercase whitespace-nowrap">Melaka</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Info Side Panel -->
+                <div class="bg-royal-navy/40 border-2 border-royal-gold/30 rounded-3xl p-6 shadow-goldglow flex flex-col justify-between backdrop-blur-md">
+                    <div>
+                        <div class="flex items-center gap-3 border-b border-royal-gold/20 pb-3">
+                            <span class="text-3xl" id="map-detail-emoji">🧭</span>
+                            <h3 id="map-detail-title" class="font-royal text-lg font-bold text-white">Sila Ketuk Mana-mana Hotspot</h3>
+                        </div>
+                        <p id="map-detail-desc" class="text-slate-300 text-xs mt-4 leading-relaxed font-medium">
+                            Ketik nodus berwarna berkelip pada peta untuk memulakan analisa ketenteraan, sejarah geopolitik, dan strategi navigasi Selat Melaka.
+                        </p>
+                    </div>
+
+                    <div class="bg-royal-dark/90 border border-royal-gold/20 p-4 rounded-xl space-y-2 mt-6">
+                        <span class="text-[9px] font-bold text-royal-gold block tracking-wider uppercase"><i class="fa-solid fa-graduation-cap"></i> Skop Sukatan Pelajaran:</span>
+                        <p id="map-detail-syllabus" class="text-[10px] text-slate-400 leading-normal">
+                            Analisis strategik pelabuhan entrepot Johor Lama, hubungan diplomatik bersama Belanda, peperangan membabitkan Jambi, dan konflik penguasaan wilayah.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TABS SECTION 3: KAD IMBAS (FLASHCARDS) ================= -->
+        <section id="view-kad-imbas" class="tab-view hidden space-y-8 animate-fade">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-royal-gold text-xs font-bold tracking-widest uppercase"><i class="fa-solid fa-scroll"></i> Glosari Dinamik</span>
+                <h2 class="text-3xl font-royal text-white">Kad Imbas Istilah Penting Sejarah</h2>
+                <p class="text-slate-300 text-xs">Asah kekuatan ingatan aktif (*active recall*) anda dengan mengkaji maksud istilah kritikal. Ketik kad untuk membalikkan skema jawapan.</p>
+            </div>
+
+            <div class="max-w-xl mx-auto">
+                <div class="perspective-1200 w-full h-[320px] cursor-pointer" onclick="flipTermCard()">
+                    <div id="term-card-inner" class="transform-style-3d transition-transform duration-500 w-full h-full relative">
+                        
+                        <!-- Front Card -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-royal-navy to-royal-dark border-2 border-royal-gold rounded-3xl p-8 flex flex-col justify-between shadow-goldglow backface-hidden">
+                            <div class="flex justify-between items-center text-[10px] text-royal-gold font-bold tracking-widest">
+                                <span id="term-index-label">KAD ISTILAH 1 DARI 6</span>
+                                <span class="bg-royal-gold/10 px-2.5 py-0.5 rounded border border-royal-gold/20">KSSM SEJARAH</span>
+                            </div>
+                            
+                            <div class="my-auto text-center space-y-3">
+                                <span class="text-5xl text-royal-gold block animate-pulse" id="term-icon"><i class="fa-solid fa-ship"></i></span>
+                                <h3 id="term-title-front" class="text-2xl font-royal font-black tracking-wide text-white">Pelabuhan Entrepot</h3>
+                                <p class="text-xs text-slate-400 font-medium">Apakah maksud jenis pelabuhan ini dalam perkembangan perdagangan Johor-Riau?</p>
+                            </div>
+                            
+                            <div class="text-center text-xs text-royal-gold font-medium">
+                                <i class="fa-solid fa-hand-pointer"></i> Ketuk untuk lihat huraian
+                            </div>
+                        </div>
+
+                        <!-- Back Card -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-royal-dark to-royal-navy border-2 border-emerald-500 rounded-3xl p-6 flex flex-col justify-between shadow-goldglow backface-hidden rotate-y-180 overflow-y-auto">
+                            <div class="flex justify-between items-center text-[10px] text-emerald-400 font-semibold tracking-wider">
+                                <span>RUMUSAN JAWAPAN TEPAT</span>
+                                <span class="bg-emerald-500/10 text-emerald-300 px-2.5 py-0.5 rounded">TAKRIFAN</span>
+                            </div>
+                            
+                            <div class="my-auto py-2">
+                                <p id="term-desc-back" class="text-xs md:text-sm text-slate-100 leading-relaxed text-left font-medium">
+                                    Pelabuhan pengumpul barangan tempatan (seperti bijih timah, lada hitam, damar) untuk dipasarkan kepada pedagang antarabangsa, serta mengedarkan barangan luar (kain sutera, tembikar, beras Siam) kepada pasaran Nusantara.
+                                </p>
+                            </div>
+                            
+                            <div class="text-center text-xs text-emerald-400 font-medium border-t border-slate-800 pt-2">
+                                <i class="fa-solid fa-rotate"></i> Ketuk sekali lagi untuk pusing semula
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex justify-between items-center mt-6">
+                    <button onclick="prevTermCard()" class="px-4 py-2.5 rounded-xl border border-royal-gold/30 bg-royal-navy hover:bg-slate-800 text-royal-gold text-xs font-bold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-left"></i> Sebelum
+                    </button>
+                    <span id="term-counter" class="text-xs font-bold text-slate-300">
+                        1 / 6
+                    </span>
+                    <button onclick="nextTermCard()" class="px-4 py-2.5 rounded-xl border border-royal-gold/30 bg-royal-navy hover:bg-slate-800 text-royal-gold text-xs font-bold transition-all flex items-center gap-2">
+                        Seterusnya <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TABS SECTION 4: PADANAN TOKOH BERSEJARAH ================= -->
+        <section id="view-padanan" class="tab-view hidden space-y-8 animate-fade">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-royal-gold text-xs font-bold tracking-widest uppercase"><i class="fa-solid fa-people-arrows"></i> Padanan Tokoh</span>
+                <h2 class="text-3xl font-royal text-white">Padankan Tokoh dengan Sumbangan Sejarah</h2>
+                <p class="text-slate-300 text-xs">Uji pemahaman tentang sumbangan pembesar dan sultan yang menerajui empayar Johor-Riau. Pilih tokoh di lajur kiri, kemudian pilih sumbangannya di lajur kanan.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-royal-navy/40 border border-royal-gold/30 rounded-3xl p-6 md:p-8 shadow-goldglow backdrop-blur-md space-y-6">
+                <div class="flex justify-between items-center text-xs text-slate-300">
+                    <span>SISTEM PENILAIAN TOKOH: <strong id="matching-status" class="text-royal-gold">Sila pilih nama tokoh</strong></span>
+                    <button onclick="resetMatchingGame()" class="text-royal-gold hover:text-white transition text-xs"><i class="fa-solid fa-arrow-rotate-left"></i> Padanan Baharu</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Column Left: Scholar Name -->
+                    <div class="space-y-3" id="matching-left-col">
+                        <!-- Loaded dynamically -->
+                    </div>
+
+                    <!-- Column Right: Contribution description -->
+                    <div class="space-y-3" id="matching-right-col">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TABS SECTION 5: KATEGORISASI (SERET & LEPAS) ================= -->
+        <section id="view-seret-lepas" class="tab-view hidden space-y-8 animate-fade">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-royal-gold text-xs font-bold tracking-widest uppercase"><i class="fa-solid fa-list-check"></i> Klasifikasi Sejarah</span>
+                <h2 class="text-3xl font-royal text-white">Isih Fakta Johor-Riau</h2>
+                <p class="text-slate-300 text-xs">Isih faktor penting sejarah di bawah. Pilih item terlebih dahulu, kemudian ketik pada zon klasifikasi yang sepadan.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div class="bg-royal-navy/60 border border-royal-gold/20 p-5 rounded-2xl text-center space-y-4 shadow-sm backdrop-blur-md">
+                    <span class="text-xs text-slate-400 block uppercase font-bold tracking-wider">Item Untuk Diklasifikasikan:</span>
+                    <div id="drag-items-container" class="flex flex-wrap gap-3 justify-center min-h-[50px]">
+                        <!-- Dynamic items generated via JS -->
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Drop Zone 1: Glory factors -->
+                    <div id="drop-zone-glory" onclick="handleZoneTap('glory')" class="border-2 border-dashed border-emerald-500/40 bg-emerald-950/10 hover:bg-emerald-950/20 transition p-6 rounded-2xl min-h-[220px] flex flex-col justify-between cursor-pointer group">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-emerald-500/20 pb-3 mb-4">
+                                <h4 class="font-royal font-bold text-emerald-400 text-sm">Faktor Kegemilangan</h4>
+                                <span class="text-lg text-emerald-400"><i class="fa-solid fa-circle-chevron-up"></i></span>
+                            </div>
+                            <div id="drop-content-glory" class="flex flex-wrap gap-2"></div>
+                        </div>
+                        <p class="text-[9px] text-emerald-500/60 mt-4 text-center group-hover:text-emerald-400 transition font-medium">Klik item di atas, kemudian ketik kawasan ini</p>
+                    </div>
+
+                    <!-- Drop Zone 2: Challenge / Decline factors -->
+                    <div id="drop-zone-decline" onclick="handleZoneTap('decline')" class="border-2 border-dashed border-red-500/40 bg-red-950/10 hover:bg-red-950/20 transition p-6 rounded-2xl min-h-[220px] flex flex-col justify-between cursor-pointer group">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-red-500/20 pb-3 mb-4">
+                                <h4 class="font-royal font-bold text-red-400 text-sm">Cabaran & Kemerosotan</h4>
+                                <span class="text-lg text-red-400"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                            </div>
+                            <div id="drop-content-decline" class="flex flex-wrap gap-2"></div>
+                        </div>
+                        <p class="text-[9px] text-red-500/60 mt-4 text-center group-hover:text-red-400 transition font-medium">Klik item di atas, kemudian ketik kawasan ini</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center bg-royal-navy/80 border border-royal-gold/20 p-4 rounded-xl shadow-sm">
+                    <span class="text-xs text-slate-300 font-medium" id="sorting-feedback">Sila klasifikasikan semua item.</span>
+                    <button onclick="resetSortingGame()" class="px-4 py-2 bg-royal-dark border border-royal-gold/30 hover:text-white text-xs font-bold rounded-lg text-royal-gold transition-all">
+                        <i class="fa-solid fa-rotate-left"></i> Mulakan Semula
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TABS SECTION 6: KUIZ ANEKA PILIHAN ================= -->
+        <section id="view-kuiz" class="tab-view hidden space-y-8 animate-fade">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-royal-gold text-xs font-bold tracking-widest uppercase"><i class="fa-solid fa-certificate"></i> Penilaian Teoretikal</span>
+                <h2 class="text-3xl font-royal text-white">Kuiz Latihan KSSM Sejarah</h2>
+                <p class="text-slate-300 text-xs">Jawab 10 soalan objektif mencabar yang dirumus khusus daripada naskhah Bab 6 Kesultanan Johor-Riau untuk menguji penguasaan anda.</p>
+            </div>
+
+            <div id="quiz-board" class="max-w-2xl mx-auto bg-royal-navy/60 border border-royal-gold/40 rounded-3xl p-6 md:p-8 shadow-goldglow backdrop-blur-md space-y-6">
+                <div class="flex justify-between items-center text-xs">
+                    <span id="quiz-step-label" class="text-royal-gold font-bold">SOALAN 1 DARI 10</span>
+                    <span id="quiz-score-realtime" class="text-emerald-400 font-semibold">Skor: 0</span>
+                </div>
+
+                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                    <div id="quiz-progress-line" class="bg-gradient-to-r from-royal-gold to-yellow-500 h-full w-0 transition-all duration-300"></div>
+                </div>
+
+                <div class="space-y-2">
+                    <span id="quiz-hint-btn" class="inline-block bg-royal-gold/10 text-royal-gold text-[10px] px-2.5 py-1 rounded-full border border-royal-gold/20 font-bold uppercase tracking-wider"><i class="fa-solid fa-lightbulb"></i> Pembayang Diraja Aktif</span>
+                    <h3 id="quiz-question-text" class="text-sm md:text-base font-royal font-bold text-white leading-relaxed">
+                        Soalan teks dimuatkan di sini...
+                    </h3>
+                </div>
+
+                <div id="quiz-options-grid" class="space-y-3">
+                    <!-- Dynamic choice buttons -->
+                </div>
+
+                <!-- Rationale Answer Box -->
+                <div id="quiz-rationale-box" class="hidden bg-royal-dark border border-royal-gold/25 rounded-2xl p-4 space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span id="rationale-grade-badge" class="text-[9px] font-bold px-2 py-0.5 rounded uppercase">Betul</span>
+                        <h4 class="text-xs font-bold text-white font-royal">Skema Huraian:</h4>
+                    </div>
+                    <p id="quiz-rationale-text" class="text-xs text-slate-300 leading-relaxed font-medium">
+                        Ulasan jawapan.
+                    </p>
+                </div>
+
+                <!-- Hint display -->
+                <div id="quiz-hint-drawer" class="hidden bg-yellow-500/5 border border-yellow-500/20 p-4 rounded-xl text-xs text-yellow-300 leading-normal font-medium">
+                    <strong>Panduan Sejarah:</strong> <span id="quiz-hint-text">Fikirkan tentang silsilah...</span>
+                </div>
+
+                <div class="flex justify-between items-center border-t border-slate-800 pt-4">
+                    <button onclick="toggleQuizHint()" class="text-xs text-royal-gold hover:text-white transition font-medium flex items-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Tunjukkan Pembayang</span>
+                    </button>
+                    <button id="quiz-btn-action" disabled onclick="handleQuizNext()" class="px-5 py-2.5 rounded-xl bg-royal-gold hover:bg-royal-goldlight disabled:opacity-30 disabled:cursor-not-allowed text-royal-deepest font-bold text-xs transition-all shadow-md">
+                        Seterusnya <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Results End Panel -->
+            <div id="quiz-results-card" class="hidden max-w-lg mx-auto bg-royal-navy border-2 border-royal-gold rounded-3xl p-8 text-center space-y-6 shadow-goldglow backdrop-blur-md animate-fade">
+                <span class="text-5xl block animate-bounce">🏆</span>
+                <h3 class="font-royal text-2xl font-bold text-royal-gold">Penilaian DiRaja Selesai</h3>
+                <p class="text-slate-300 text-xs font-medium">Syabas! Anda telah melengkapkan kuiz sejarah Kesultanan Johor-Riau. Prestasi anda direkodkan dalam dashboard utama.</p>
+                
+                <div class="bg-royal-dark border border-royal-gold/20 rounded-2xl p-6 py-8">
+                    <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Skor Muktamad</span>
+                    <div class="text-5xl font-royal font-black text-white my-2" id="quiz-results-score">0 / 10</div>
+                    <p class="text-xs text-royal-gold font-medium" id="quiz-results-feedback">Ulasan keputusan.</p>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                    <button onclick="resetQuizGame()" class="w-full py-3 bg-royal-gold hover:bg-royal-goldlight text-royal-deepest font-bold rounded-xl transition-all shadow-md text-xs">
+                        Cuba Sekali Lagi
+                    </button>
+                    <button onclick="switchTab('dashboard')" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-xl transition-all text-xs">
+                        Kembali Ke Utama
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TABS SECTION 7: CABARAN KBAT ================= -->
+        <section id="view-kbat" class="tab-view hidden space-y-8 animate-fade">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-royal-gold text-xs font-bold tracking-widest uppercase"><i class="fa-solid fa-brain"></i> Pemikiran Kritis</span>
+                <h2 class="text-3xl font-royal text-white">Esei KBAT: Penilaian Kedaulatan Negara</h2>
+                <p class="text-slate-300 text-xs">Huraikan jawapan anda secara kritis berasaskan pengajaran yang diperoleh daripada silsilah cabaran dan ketahanan maritim Johor-Riau.</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto bg-royal-navy/60 border border-royal-gold/40 rounded-3xl p-6 md:p-8 shadow-goldglow backdrop-blur-md space-y-6">
+                <div class="space-y-2">
+                    <span class="inline-block px-2.5 py-1 bg-red-500/10 border border-red-500/30 text-red-400 text-[9px] font-bold rounded-full uppercase tracking-wider"><i class="fa-solid fa-fire"></i> Kemahiran Pemikiran Kritis [4 Markah]</span>
+                    <h3 class="text-base font-royal font-bold text-white leading-relaxed">
+                        "Pemindahan pusat pemerintahan berulang-kali (seperti ke Kota Kara, Kota Sayong, dan Kota Batu) membuktikan kecekapan dan kreativiti kepimpinan Melayu lama mendepani ancaman krisis."
+                    </h3>
+                    <p class="text-xs text-slate-300 font-medium">Bincangkan peranan kepimpinan berwibawa dan kerjasama rakyat (termasuk sumbangan luar biasa Orang Laut) dalam mengekalkan pertahanan serta kedaulatan tanah air daripada monopoli penjajahan asing.</p>
+                </div>
+
+                <!-- Essay Area -->
+                <div class="space-y-2">
+                    <label class="block text-[10px] font-bold text-slate-300 uppercase">Tuliskan huraian esei anda di bawah (Minima 15 perkataan):</label>
+                    <textarea id="kbat-input-text" rows="5" placeholder="Huraikan pendapat anda... Contohnya: Pemindahan pusat pemerintahan seperti ke Kota Sayong merupakan strategi penting kerana ia menyukarkan kapal perang besar musuh masuk..." class="w-full bg-royal-dark border border-slate-700 focus:border-royal-gold rounded-xl p-4 text-xs text-white placeholder:text-slate-600 focus:outline-none transition font-medium"></textarea>
+                    <div class="flex justify-between text-[9px] text-slate-400">
+                        <span>Gunakan kata kunci bergaris di bawah untuk skor optimum.</span>
+                        <span id="kbat-char-counter">0 perkataan</span>
+                    </div>
+                </div>
+
+                <!-- Keyword detector status -->
+                <div class="bg-royal-dark p-4 rounded-xl space-y-2 border border-royal-gold/10">
+                    <span class="text-[9px] font-bold text-royal-gold block uppercase tracking-wider">Senarai Kata Kunci Dikesan (Enjin Pembelajaran Pintar):</span>
+                    <div class="flex flex-wrap gap-2">
+                        <span id="kw-sayong" class="text-[9px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-transparent transition">Kota Sayong</span>
+                        <span id="kw-kara" class="text-[9px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-transparent transition">Kota Kara</span>
+                        <span id="kw-strategi" class="text-[9px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-transparent transition">Strategi / Ikhtiar</span>
+                        <span id="kw-perpaduan" class="text-[9px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-transparent transition">Perpaduan / Rakyat</span>
+                        <span id="kw-portugis" class="text-[9px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-transparent transition">Portugis / Musuh</span>
+                        <span id="kw-kedaulatan" class="text-[9px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-transparent transition">Kedaulatan / Negara</span>
+                    </div>
+                </div>
+
+                <!-- Grading output card -->
+                <div id="kbat-feedback-card" class="hidden bg-emerald-950/20 border border-emerald-500/30 p-5 rounded-2xl space-y-3 animate-fade">
+                    <div class="flex justify-between items-center border-b border-emerald-500/20 pb-2">
+                        <h4 class="font-bold text-xs text-emerald-400 flex items-center gap-1.5 font-royal">
+                            <i class="fa-solid fa-circle-check"></i> Maklum Balas Enjin Pemarkahan
+                        </h4>
+                        <span id="kbat-grade-badge" class="px-2.5 py-1 bg-emerald-500 text-royal-deepest font-black text-xs rounded-lg">4/4 MARKAH</span>
+                    </div>
+                    <p id="kbat-feedback-message" class="text-xs text-slate-300 leading-relaxed font-medium">
+                        Analisis esei sejarah.
+                    </p>
+                </div>
+
+                <div class="flex gap-3 justify-end">
+                    <button onclick="clearKbat()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs rounded-xl transition">Set Semula</button>
+                    <button onclick="evaluateKbat()" class="px-6 py-2 bg-royal-gold hover:bg-royal-goldlight text-royal-deepest font-bold text-xs rounded-xl transition shadow-md">Semak Huraian</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer with Royal Emblem Theme -->
+    <footer class="border-t-2 border-royal-gold/30 bg-royal-deepest py-8 mt-12 text-center text-[10px] text-slate-400 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 space-y-4">
+            <div class="flex justify-center gap-6 text-lg text-royal-gold/80 mb-2">
+                <i class="fa-solid fa-anchor animate-pulse"></i>
+                <i class="fa-solid fa-shield-halved"></i>
+                <i class="fa-solid fa-compass"></i>
+                <i class="fa-solid fa-scroll"></i>
+            </div>
+            <p class="font-royal text-royal-gold tracking-wider uppercase text-xs">Aplikasi Pembelajaran Maya Kesultanan Johor-Riau</p>
+            <p>© 2026 Portal Pembelajaran Maya Sejarah Tingkatan 2 KSSM • Direka khas untuk bilik darjah alaf baharu.</p>
+            <p class="text-slate-500">Isi kandungan dilaraskan secara ketat berdasarkan rujukan fail SEJARAH F2 (1)-65-75.pdf bagi memastikan ketepatan fakta.</p>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // --- STREAMING_CHUNK: Instantiating Web Audio Sound Generator ---
+        // Simple and lightweight sound synthesis using Web Audio API (No dependencies)
+        const AudioFX = {
+            ctx: null,
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            },
+            playClick() {
+                this.init();
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(300, this.ctx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.05, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.1);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.1);
+            },
+            playSuccess() {
+                this.init();
+                const now = this.ctx.currentTime;
+                // Double chime (perfect for correct answers)
+                [523.25, 659.25].forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    gain.gain.setValueAtTime(0.06, now + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.08 + 0.25);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.3);
+                });
+            },
+            playError() {
+                this.init();
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(120, this.ctx.currentTime);
+                osc.frequency.setValueAtTime(90, this.ctx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.25);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.3);
+            }
+        };
+
+        // --- STREAMING_CHUNK: Setting Up Datasets ---
+        // Historical Terminology Flashcards dataset
+        const termsData = [
+            {
+                index: 1,
+                title: "Pelabuhan Entrepot",
+                icon: "fa-ship",
+                desc: "Pelabuhan pengumpul barangan tempatan (seperti bijih timah, lada hitam, damar) untuk dipasarkan kepada pedagang antarabangsa, serta mengedarkan barangan luar (kain sutera, tembikar, beras Siam) kepada pasaran Nusantara."
+            },
+            {
+                index: 2,
+                title: "Orang Laut",
+                icon: "fa-water",
+                desc: "Golongan pelaut yang setia kepada Kesultanan Johor-Riau. Berperanan sebagai pengawal keselamatan perairan Selat Melaka, penunjuk arah laut, pengayuh kapal perang, serta pengawal keselamatan perbatasan maritim."
+            },
+            {
+                index: 3,
+                title: "Perang Tiga Segi",
+                icon: "fa-triangle-exclamation",
+                desc: "Persaingan sengit selama hampir 100 tahun antara Johor, Acheh, dan Portugis di Melaka. Matlamat utama perang ini adalah untuk menguasai laluan kapal dagang di Selat Melaka yang makmur."
+            },
+            {
+                index: 4,
+                title: "Sistem Naungan",
+                icon: "fa-people-roof",
+                desc: "Sistem pengurusan pelabuhan di mana pedagang luar mendapat perlindungan keselamatan daripada pembesar diraja (seperti Bendahara atau Syahbandar) untuk berdagang secara aman, mengurangkan birokrasi."
+            },
+            {
+                index: 5,
+                title: "Opu Bugis Lima Bersaudara",
+                icon: "fa-shield-halved",
+                desc: "Kerabat diraja Luwu (Bugis Sulawesi) iaitu Daeng Parani, Daeng Menambun, Daeng Merewah, Daeng Chelak, dan Daeng Kemasi. Mereka membantu Raja Sulaiman mengusir pencerobohan Raja Kechil Siak dari takhta Johor."
+            },
+            {
+                index: 6,
+                title: "Sulalatus Salatin",
+                icon: "fa-scroll",
+                desc: "Karya agung persuratan Melayu klasik yang dikarang/disusun semula oleh Tun Seri Lanang (Tun Muhammad). Ia menceritakan asal usul keturunan raja-raja Melayu dan keagungan adat resam kerajaan Melaka."
+            }
+        ];
+
+        // Map Interactive Hotspots Data
+        const mapData = {
+            johor: {
+                title: "Sungai Johor & Pusat Pertahanan Utama",
+                emoji: "🕌",
+                desc: "Lembangan Sungai Johor merupakan nadi utama Kesultanan Johor-Riau. Pusat-pusat penting seperti Kota Kara, Kota Sayong, dan Kota Batu dibina di pesisir sungai ini. Kedalamannya membolehkan kapal besar berlabuh dengan selamat manakala kawasannya yang berbukit bertindak sebagai kubu semula jadi.",
+                syllabus: "Fokus KSSM: Strategi pemilihan lokasi di pesisir sungai penting demi kelebihan ketenteraan, kecairan logistik kapal, dan pertahanan geografi."
+            },
+            riau: {
+                title: "Kepulauan Riau-Lingga",
+                emoji: "⛵",
+                desc: "Terletak di persimpangan marin strategik di selatan Singapura. Semasa era kejatuhan Johor Lama akibat konflik Jambi, Riau Lingga dibangunkan sebagai pusat pemerintahan baharu di bawah Sultan Ibrahim (1677-1685). Pelabuhannya berkembang pesat menarik kapal dagang dari Siam, Jawa, China, dan Barat.",
+                syllabus: "Fokus KSSM: Kedudukan strategik Riau-Lingga sebagai pelabuhan ganti bagi mengambil alih peranan entrepot dan sebagai benteng marin."
+            },
+            jambi: {
+                title: "Konflik Jambi (Perang Johor-Jambi)",
+                emoji: "⚔️",
+                desc: "Perang sengit tercetus dari tahun 1659 hingga 1679 akibat perebutan wilayah Tungkal di Sumatera. Jambi pada mulanya mencabar kekuasaan ekonomi Johor. Johor akhirnya melakukan serangan balas ke atas kota Jambi pada 1679 bagi memaksa Jambi tunduk semula di bawah takhta sultan Johor.",
+                syllabus: "Fokus KSSM: Implikasi sivil konflik pembesar wilayah dan perebutan hak penguasaan pelabuhan herba lada hitam Sumatera."
+            },
+            melaka: {
+                title: "Melaka & Pakatan Johor-Belanda",
+                emoji: "🛡️",
+                desc: "Melaka dikuasai oleh Portugis sejak 1511. Pada Mei 1606, Admiral Cornelis Matelief de Jonge menandatangani perjanjian pakatan pertahanan dengan Johor di atas kapal Oranje. Johor menyokong penuh serangan Belanda menerusi bantuan logistik perang sehingga Portugis tewas pada Januari 1641.",
+                syllabus: "Fokus KSSM: Peranan diplomatik antarabangsa Johor dalam menggulingkan Portugis bagi membebaskan kedaulatan kedaulatan laut Melayu."
+            }
+        };
+
+        // Scholars and Contribution Data
+        const scholarsData = [
+            { id: "ali", name: "Sultan Alauddin Riayat Shah I", text: "Putera Sultan Mahmud Shah & Tun Fatimah. Pengasas utama Johor-Riau yang membuka Kota Kara pada 1528." },
+            { id: "seri", name: "Tun Seri Lanang", text: "Nama sebenar Tun Muhammad. Bendahara Johor teragung yang menyusun semula naskhah bertulis Sulalatus Salatin." },
+            { id: "merewah", name: "Daeng Merewah", text: "Salah seorang Opu Bugis Lima Bersaudara yang ditabalkan sebagai Yang di-Pertuan Muda di Johor selepas mengalahkan Raja Kechil." },
+            { id: "jamil", name: "Laksamana Tun Abdul Jamil", text: "Laksamana Johor yang terlibat dalam konflik pembesar menentang pengaruh dominasi Bendahara Tun Habib Abdul Majid." }
+        ];
+
+        // Classification Sorter facts dataset
+        const sortingItemsData = [
+            { id: "sort1", text: "Peranan Orang Laut mengawal laut", category: "glory" },
+            { id: "sort2", text: "Perang Tiga Segi (Johor, Acheh, Portugis)", category: "decline" },
+            { id: "sort3", text: "Sungai Johor yang dalam dan lebar", category: "glory" },
+            { id: "sort4", text: "Ancaman perebutan takhta oleh Raja Kechil", category: "decline" },
+            { id: "sort5", text: "Penyediaan karavan & rumah persinggahan", category: "glory" },
+            { id: "sort6", text: "Konflik kuasa Bendahara vs Laksamana", category: "decline" }
+        ];
+
+        // 10 KSSM Form 2 MCQ Questions with hints and logical rationale
+        const quizQuestionsData = [
+            {
+                question: "Siapakah pengasas pertama Kesultanan Johor-Riau yang membuka pusat pemerintahan Kota Kara di Pekan Tua pada tahun 1528?",
+                options: [
+                    { text: "Raja Sulaiman", isCorrect: false, rationale: "Raja Sulaiman memerintah jauh lebih lewat iaitu selepas mengusir Raja Kechil pada 1722." },
+                    { text: "Raja Ali (Sultan Alauddin Riayat Shah I)", isCorrect: true, rationale: "Betul! Raja Ali ialah putera kepada Sultan Mahmud Shah dan Tun Fatimah, yang mengasaskan empayar Johor-Riau." },
+                    { text: "Tun Seri Lanang", isCorrect: false, rationale: "Tun Seri Lanang ialah Bendahara (tokoh persuratan), bukan pengasas bergelar Sultan." },
+                    { text: "Sultan Iskandar Thani", isCorrect: false, rationale: "Iskandar Thani ialah Sultan kerajaan Acheh." }
+                ],
+                hint: "Baginda merupakan putera kepada Sultan Mahmud Shah dan Tun Fatimah."
+            },
+            {
+                question: "Mengapakah Sultan Alauddin Riayat Shah I memindahkan pusat pemerintahan ke Kota Sayong setelah Kota Kara diserang Portugis?",
+                options: [
+                    { text: "Sungai di Sayong sempit, menyukarkan kapal perang besar musuh untuk melintas.", isCorrect: true, rationale: "Betul! Geografi fizikal sungai yang sempit di Sayong bertindak sebagai perlindungan semula jadi daripada ancaman armada Portugis." },
+                    { text: "Kawasan Sayong kaya dengan lombong emas bernilai tinggi.", isCorrect: false, rationale: "Sayong dipilih untuk pertahanan ketenteraan, bukannya kerana pengeluaran emas." },
+                    { text: "Terdapat pelabuhan entrepot antarabangsa yang sedia ada.", isCorrect: false, rationale: "Sayong hanyalah kawasan pengunduran sementara." },
+                    { text: "Belanda menawarkan bantuan pangkalan tentera darat di situ.", isCorrect: false, rationale: "Kerjasama dengan Belanda hanya berlaku pada abad ke-17 (1606), manakala Sayong dihuni pada abad ke-16." }
+                ],
+                hint: "Fikirkan tentang saiz fizikal sungai yang sempit menghalang kapal tempur besar."
+            },
+            {
+                question: "Peperangan sengit merebut monopoli dagangan di Selat Melaka antara Johor, Acheh, dan Portugis dikenali sebagai...",
+                options: [
+                    { text: "Perang Jambi", isCorrect: false, rationale: "Perang Jambi ialah perang antara Johor dan kerajaan Jambi berkaitan isu hak wilayah Tungkal." },
+                    { text: "Perang Saudara Bugis", isCorrect: false, rationale: "Perang Saudara adalah konflik domestik takhta diraja." },
+                    { text: "Perang Tiga Segi (Perang Seratus Tahun)", isCorrect: true, rationale: "Tepat! Perang ini merupakan persaingan ketat tiga kuasa maritim untuk menguasai Selat Melaka." },
+                    { text: "Perang Salib Nusantara", isCorrect: false, rationale: "Perang Salib berlaku di Timur Tengah, tiada istilah Perang Salib Nusantara dalam silibus ini." }
+                ],
+                hint: "Ia membabitkan tiga buah kuasa maritim terkuat di rantau Selat Melaka."
+            },
+            {
+                question: "Apakah faktor yang mencetuskan krisis Perang Johor-Jambi yang berlangsung dari tahun 1659 hingga 1679?",
+                options: [
+                    { text: "Johor menuntut wilayah Tungkal daripada kerajaan Jambi.", isCorrect: true, rationale: "Betul! Perebutan hak ke atas wilayah Tungkal di Sumatera mencetuskan perang yang dimenangi Johor." },
+                    { text: "Jambi membakar kapal Belanda yang dinaungi Johor.", isCorrect: false, rationale: "Sebab utama peperangan ialah perebutan hak kawalan wilayah Tungkal." },
+                    { text: "Perebutan lombong bijih timah di Sungai Ujong.", isCorrect: false, rationale: "Sungai Ujong ialah jajahan takluk di semenanjung, bukan isu asal konflik Jambi." },
+                    { text: "Raja Kechil menyerang Jambi menggunakan tentera Bugis.", isCorrect: false, rationale: "Raja Kechil terlibat dalam konflik tahun 1718 di Johor, bukan konflik Jambi 1659." }
+                ],
+                hint: "Isu wilayah di Sumatera bermula dengan huruf T."
+            },
+            {
+                question: "Bagaimanakah Raja Sulaiman berjaya menyingkirkan penguasaan takhta Raja Kechil Siak dari Johor pada tahun 1722?",
+                options: [
+                    { text: "Meminta pertolongan ketenteraan Portugis di Melaka.", isCorrect: false, rationale: "Johor tidak meminta bantuan Portugis, yang merupakan musuh tradisional mereka." },
+                    { text: "Meminta bantuan daripada Opu Bugis Lima Bersaudara.", isCorrect: true, rationale: "Betul! Bantuan lima bersaudara Bugis (Daeng Parani, Merewah, dll) membolehkan Raja Kechil diusir." },
+                    { text: "Menandatangani perjanjian penyerahan Riau kepada British.", isCorrect: false, rationale: "British belum bertapak kukuh di rantau ini pada tahun 1722." },
+                    { text: "Melakukan gencatan senjata secara diplomatik di Sumatera.", isCorrect: false, rationale: "Raja Kechil dikalahkan dalam pertempuran ketenteraan fizikal pada 4 Oktober 1722." }
+                ],
+                hint: "Ia melibatkan peranan pahlawan kepulauan Sulawesi."
+            },
+            {
+                question: "Mengapakah pelabuhan Sungai Johor sangat digemari oleh pedagang luar seperti dari Jawa dan Siam?",
+                options: [
+                    { text: "Sungai Johor yang dalam dan lebar memudahkan kemasukan kapal-kapal dagang besar.", isCorrect: true, rationale: "Betul! Geografi Sungai Johor yang mesra navigasi memudahkan pelayaran kapal besar untuk berlabuh." },
+                    { text: "Johor mengecualikan semua jenis cukai ke atas pedagang.", isCorrect: false, rationale: "Cukai tetap dikenakan mengikut sistem cukai yang adil, bukannya percuma." },
+                    { text: "Terbebas sepenuhnya daripada gangguan ribut monsun barat laut.", isCorrect: false, rationale: "Lokasi di selatan Selat Melaka terlindung dari monsun, tetapi faktor sungai dalam yang paling utama memudahkan pelayaran fizikal kapal." },
+                    { text: "Mempunyai landasan kereta api pengangkut barang yang sistematik.", isCorrect: false, rationale: "Sistem kereta api belum wujud pada era Kesultanan Johor-Riau klasik." }
+                ],
+                hint: "Fikirkan tentang kedalaman air sungai bagi kemudahan pergerakan kapal kargo layar."
+            },
+            {
+                question: "Apakah sumbangan besar kumpulan 'Orang Laut' dalam struktur Kesultanan Johor-Riau?",
+                options: [
+                    { text: "Menulis manuskrip sejarah agung di istana Riau.", isCorrect: false, rationale: "Penulisan dilakukan oleh tokoh persuratan seperti Tun Seri Lanang." },
+                    { text: "Menjadi benteng barisan hadapan ketenteraan darat.", isCorrect: false, rationale: "Kepakaran utama mereka adalah di laut, bukannya di darat." },
+                    { text: "Menjadi pengawal keselamatan perairan Selat Melaka dan pengayuh kapal perang Johor.", isCorrect: true, rationale: "Betul! Kesetiaan Orang Laut amat tinggi dan mereka bertindak menjaga keselamatan maritim dari lanun." },
+                    { text: "Menterjemahkan kitab-kitab perubatan Barat ke dalam Bahasa Melayu.", isCorrect: false, rationale: "Itu dilakukan oleh cendiakawan penterjemah sejarah." }
+                ],
+                hint: "Tugas mereka dikaitkan dengan keselamatan pelayaran kapal di lautan Selat Melaka."
+            },
+            {
+                question: "Apakah nama kapal Belanda tempat termeterainya perjanjian persahabatan antara Johor dengan Admiral Cornelis Matelief de Jonge pada 1606?",
+                options: [
+                    { text: "Flor de la Mar", isCorrect: false, rationale: "Flor de la Mar ialah kapal armada milik Portugis." },
+                    { text: "Oranje", isCorrect: true, rationale: "Tepat! Perjanjian Johor-Belanda ditandatangani di atas kapal perang Belanda bernama Oranje." },
+                    { text: "Duyfken", isCorrect: false, rationale: "Duyfken ialah kapal Belanda lain, bukan tempat perjanjian bersejarah 1606." },
+                    { text: "Victoria", isCorrect: false, rationale: "Victoria ialah kapal pelayaran ekspedisi Magellan Sepanyol." }
+                ],
+                hint: "Nama kapal ini sama dengan nama dinasti diraja Belanda yang terkenal."
+            },
+            {
+                question: "Tokoh persuratan Johor yang menyusun semula naskhah bertulis Sulalatus Salatin (Sejarah Melayu) ialah...",
+                options: [
+                    { text: "Tun Seri Lanang (Tun Muhammad)", isCorrect: true, rationale: "Betul! Beliau merupakan Bendahara Johor yang menyusun semula mahakarya bertulis persuratan agung Melayu." },
+                    { text: "Raja Ali Haji", isCorrect: false, rationale: "Raja Ali Haji ialah tokoh persuratan Riau abad ke-19 yang mengarang Tuhfat al-Nafis." },
+                    { text: "Laksamana Tun Abdul Jamil", isCorrect: false, rationale: "Beliau ialah Laksamana (ketenteraan), bukan penulis persuratan." },
+                    { text: "Sultan Ibrahim", isCorrect: false, rationale: "Baginda merupakan Sultan Johor, bukannya Bendahara penyusun buku." }
+                ],
+                hint: "Beliau memegang gelaran Bendahara Johor."
+            },
+            {
+                question: "Hikayat Hang Tuah yang dihasilkan selepas 1641 menekankan nilai utama yang sangat dijunjung dalam tamadun Melayu, iaitu...",
+                options: [
+                    { text: "Kebebasan perdagangan tanpa cukai rasmi.", isCorrect: false, rationale: "Hikayat ini berunsurkan epik kesetiaan tokoh, bukan manual perdagangan." },
+                    { text: "Ketaatan dan kesetiaan yang tidak berbelah bahagi kepada Raja dan Kesultanan.", isCorrect: true, rationale: "Betul! Ketaatan tidak berbelah bahagi Hang Tuah merupakan mesej nilai patriotisme utama naskhah kepahlawanan ini." },
+                    { text: "Seni bina pembuatan meriam loyang Nusantara.", isCorrect: false, rationale: "Meskipun meriam wujud, nilai murni yang ditekankan ialah nilai jati diri ketaatan." },
+                    { text: "Teknik navigasi astronomi pelayaran bintang.", isCorrect: false, rationale: "Itu dikaitkan dengan ilmu geografi kartografi pelayaran." }
+                ],
+                hint: "Nilai ini melibatkan hubungan kesetiaan antara rakyat/hamba dengan pemerintah (Raja)."
+            }
+        ];
+
+        // --- STREAMING_CHUNK: Instantiating Global State ---
+        let appState = {
+            currentTab: 'dashboard',
+            modulesVisited: new Set(['dashboard']),
+            currentTermIndex: 0,
+            isTermCardFlipped: false,
+            selectedScholarId: null,
+            selectedContributionId: null,
+            completedMatchesCount: 0,
+            sortingItems: [...sortingItemsData],
+            sortedItems: { glory: [], decline: [] },
+            selectedItemForTapCategorize: null,
+            quizCurrentIndex: 0,
+            quizScore: 0,
+            quizSelectedOptionIndex: null,
+            kbatCompleted: false,
+            kbatScore: 0
+        };
+
+        // --- STREAMING_CHUNK: Toast Notification System ---
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('custom-toast');
+            const toastMessage = document.getElementById('toast-message');
+            const toastTitle = document.getElementById('toast-title');
+            const iconWrapper = document.getElementById('toast-icon-wrapper');
+            
+            toastMessage.innerText = message;
+            if (type === 'success') {
+                toastTitle.innerText = "Titah Berhasil";
+                toastTitle.className = "font-royal font-bold text-sm text-emerald-400 uppercase tracking-wider";
+                toast.className = "fixed top-5 right-5 z-[9999] transform translate-y-0 opacity-100 transition-all duration-500 ease-out max-w-sm w-full bg-royal-navy border-2 border-emerald-500 p-4 rounded-2xl shadow-goldglow flex items-center gap-3 backdrop-blur-md";
+                iconWrapper.className = "w-10 h-10 rounded-xl flex items-center justify-center bg-emerald-500/10 text-emerald-400 text-lg";
+                iconWrapper.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            } else if (type === 'error') {
+                toastTitle.innerText = "Kurang Tepat";
+                toastTitle.className = "font-royal font-bold text-sm text-red-400 uppercase tracking-wider";
+                toast.className = "fixed top-5 right-5 z-[9999] transform translate-y-0 opacity-100 transition-all duration-500 ease-out max-w-sm w-full bg-royal-navy border-2 border-red-500 p-4 rounded-2xl shadow-goldglow flex items-center gap-3 backdrop-blur-md";
+                iconWrapper.className = "w-10 h-10 rounded-xl flex items-center justify-center bg-red-500/10 text-red-400 text-lg";
+                iconWrapper.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            } else {
+                toastTitle.innerText = "Warkah Maklumat";
+                toastTitle.className = "font-royal font-bold text-sm text-royal-gold uppercase tracking-wider";
+                toast.className = "fixed top-5 right-5 z-[9999] transform translate-y-0 opacity-100 transition-all duration-500 ease-out max-w-sm w-full bg-royal-navy border-2 border-royal-gold p-4 rounded-2xl shadow-goldglow flex items-center gap-3 backdrop-blur-md";
+                iconWrapper.className = "w-10 h-10 rounded-xl flex items-center justify-center bg-royal-gold/10 text-royal-gold text-lg";
+                iconWrapper.innerHTML = '<i class="fa-solid fa-compass"></i>';
+            }
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-[-100px]', 'opacity-0');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-[-100px]', 'opacity-0');
+            }, 3500);
+        }
+
+        // --- STREAMING_CHUNK: Handling Tab Transitions ---
+        function switchTab(tabId) {
+            AudioFX.playClick();
+            appState.currentTab = tabId;
+            appState.modulesVisited.add(tabId);
+            
+            document.querySelectorAll('.tab-view').forEach(view => {
+                view.classList.add('hidden');
+            });
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2 text-slate-300 hover:text-white";
+            });
+            
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = "tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 flex items-center gap-2 bg-royal-gold text-royal-deepest shadow-md";
+            }
+
+            if (tabId === 'kad-imbas') {
+                resetTermCard();
+            } else if (tabId === 'padanan') {
+                initMatchingGame();
+            } else if (tabId === 'seret-lepas') {
+                initSortingGame();
+            } else if (tabId === 'kuiz') {
+                initQuizGame();
+            }
+
+            updateDashboardAnalytics();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- STREAMING_CHUNK: Updating Analytics & Progress Circles ---
+        function updateDashboardAnalytics() {
+            const activities = ['garis-masa', 'peta', 'kad-imbas', 'padanan', 'seret-lepas', 'kuiz', 'kbat'];
+            let visitedCount = 0;
+            activities.forEach(act => {
+                if (appState.modulesVisited.has(act)) visitedCount++;
+            });
+            
+            document.getElementById('dash-modules-count').innerText = `${visitedCount}/${activities.length}`;
+            const modulePercent = (visitedCount / activities.length) * 100;
+            document.getElementById('dash-modules-bar').style.width = `${modulePercent}%`;
+
+            let progress = 0;
+            progress += (visitedCount / activities.length) * 30; // 30%
+
+            if (appState.completedMatchesCount >= scholarsData.length) {
+                progress += 20; // 20%
+            } else {
+                progress += (appState.completedMatchesCount / scholarsData.length) * 20;
+            }
+
+            const totalSorted = appState.sortedItems.glory.length + appState.sortedItems.decline.length;
+            if (totalSorted >= sortingItemsData.length) {
+                progress += 20; // 20%
+            } else {
+                progress += (totalSorted / sortingItemsData.length) * 20;
+            }
+
+            if (appState.quizCurrentIndex > 0 || appState.quizScore > 0) {
+                progress += (appState.quizScore / quizQuestionsData.length) * 15; // 15%
+            }
+            
+            if (appState.kbatCompleted) {
+                progress += (appState.kbatScore / 4) * 15; // 15%
+            }
+
+            progress = Math.min(100, Math.round(progress));
+
+            // Set progress stroke array
+            const ring = document.getElementById('dash-progress-ring');
+            const ringText = document.getElementById('dash-progress-text');
+            const circ = 282.74;
+            const offset = circ - (progress / 100) * circ;
+            ring.style.strokeDashoffset = offset;
+            ringText.innerText = `${progress}%`;
+
+            const dashQuizScore = document.getElementById('dash-quiz-score');
+            const dashQuizFeedback = document.getElementById('dash-quiz-feedback');
+            const dashQuizBar = document.getElementById('dash-quiz-bar');
+            if (appState.quizCurrentIndex > 0 || appState.quizScore > 0) {
+                dashQuizScore.innerText = `${appState.quizScore}/${quizQuestionsData.length}`;
+                const quizPct = (appState.quizScore / quizQuestionsData.length) * 100;
+                dashQuizBar.style.width = `${quizPct}%`;
+                dashQuizFeedback.innerText = quizPct >= 80 ? "Sangat Terbilang!" : "Teruskan latihan kanda.";
+            }
+
+            const dashKbatScore = document.getElementById('dash-kbat-score');
+            const dashKbatFeedback = document.getElementById('dash-kbat-feedback');
+            const dashKbatBar = document.getElementById('dash-kbat-bar');
+            if (appState.kbatCompleted) {
+                dashKbatScore.innerText = `${appState.kbatScore}/4`;
+                const kbatPct = (appState.kbatScore / 4) * 100;
+                dashKbatBar.style.width = `${kbatPct}%`;
+                dashKbatFeedback.innerText = appState.kbatScore === 4 ? "Kritis & Patriotik!" : "Asah lagi jawapan anda.";
+            }
+        }
+
+        // --- STREAMING_CHUNK: Controlling Interactive Map ---
+        function showMapDetail(locationKey) {
+            AudioFX.playClick();
+            const data = mapData[locationKey];
+            if (!data) return;
+
+            document.getElementById('map-detail-emoji').innerText = data.emoji;
+            document.getElementById('map-detail-title').innerText = data.title;
+            document.getElementById('map-detail-desc').innerText = data.desc;
+            document.getElementById('map-detail-syllabus').innerText = data.syllabus;
+
+            showToast(`Kawasan Dipilih: ${data.title}`, 'info');
+        }
+
+        // --- STREAMING_CHUNK: Running Terminology Flashcards ---
+        function resetTermCard() {
+            appState.currentTermIndex = 0;
+            appState.isTermCardFlipped = false;
+            updateTermCardUI();
+        }
+
+        function updateTermCardUI() {
+            const card = termsData[appState.currentTermIndex];
+            const inner = document.getElementById('term-card-inner');
+            
+            inner.classList.remove('rotate-y-180');
+            appState.isTermCardFlipped = false;
+
+            setTimeout(() => {
+                document.getElementById('term-index-label').innerText = `KAD ISTILAH ${appState.currentTermIndex + 1} DARI ${termsData.length}`;
+                document.getElementById('term-title-front').innerText = card.title;
+                document.getElementById('term-desc-back').innerText = card.desc;
+                document.getElementById('term-counter').innerText = `${appState.currentTermIndex + 1} / ${termsData.length}`;
+                
+                const iconElement = document.getElementById('term-icon');
+                iconElement.innerHTML = `<i class="fa-solid ${card.icon}"></i>`;
+            }, 150);
+        }
+
+        function flipTermCard() {
+            AudioFX.playClick();
+            const inner = document.getElementById('term-card-inner');
+            appState.isTermCardFlipped = !appState.isTermCardFlipped;
+            if (appState.isTermCardFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function nextTermCard() {
+            AudioFX.playClick();
+            if (appState.currentTermIndex < termsData.length - 1) {
+                appState.currentTermIndex++;
+            } else {
+                appState.currentTermIndex = 0;
+            }
+            updateTermCardUI();
+        }
+
+        function prevTermCard() {
+            AudioFX.playClick();
+            if (appState.currentTermIndex > 0) {
+                appState.currentTermIndex--;
+            } else {
+                appState.currentTermIndex = termsData.length - 1;
+            }
+            updateTermCardUI();
+        }
+
+        // --- STREAMING_CHUNK: Implementing Scholar Matching game ---
+        let matchState = {
+            completedPairs: new Set(),
+            selectedScholar: null,
+            selectedContribution: null
+        };
+
+        function resetMatchingGame() {
+            AudioFX.playClick();
+            matchState.completedPairs.clear();
+            matchState.selectedScholar = null;
+            matchState.selectedContribution = null;
+            appState.completedMatchesCount = 0;
+            initMatchingGame();
+            showToast("Padanan tokoh dikosongkan.", "info");
+        }
+
+        function initMatchingGame() {
+            const leftCol = document.getElementById('matching-left-col');
+            const rightCol = document.getElementById('matching-right-col');
+            
+            leftCol.innerHTML = '';
+            rightCol.innerHTML = '';
+
+            document.getElementById('matching-status').innerText = "Sila pilih nama tokoh";
+            document.getElementById('matching-status').className = "text-royal-gold";
+
+            const scholarsShuffled = [...scholarsData].sort(() => Math.random() - 0.5);
+            const contributionsShuffled = [...scholarsData].sort(() => Math.random() - 0.5);
+
+            scholarsShuffled.forEach(item => {
+                const isMatched = matchState.completedPairs.has(item.id);
+                const btn = document.createElement('button');
+                btn.id = `match-left-${item.id}`;
+                btn.disabled = isMatched;
+                
+                btn.className = isMatched 
+                    ? "w-full text-left p-4 rounded-xl border border-emerald-500/40 bg-emerald-950/20 text-emerald-400 flex items-center justify-between cursor-not-allowed text-xs font-semibold"
+                    : "w-full text-left p-4 rounded-xl border border-royal-gold/25 bg-royal-navy/50 hover:bg-slate-800 transition text-xs font-bold text-white flex items-center justify-between shadow-sm focus:ring-1 focus:ring-royal-gold backdrop-blur-sm";
+                
+                btn.onclick = () => selectLeftMatching(item.id);
+                btn.innerHTML = `
+                    <span class="font-royal">${item.name}</span>
+                    <span class="text-[10px] uppercase font-semibold text-royal-gold">${isMatched ? '✓ Selesai' : '🔍 Pilih'}</span>
+                `;
+                leftCol.appendChild(btn);
+            });
+
+            contributionsShuffled.forEach(item => {
+                const isMatched = matchState.completedPairs.has(item.id);
+                const btn = document.createElement('button');
+                btn.id = `match-right-${item.id}`;
+                btn.disabled = isMatched;
+
+                btn.className = isMatched 
+                    ? "w-full text-left p-4 rounded-xl border border-emerald-500/40 bg-emerald-950/20 text-emerald-400 text-xs cursor-not-allowed"
+                    : "w-full text-left p-4 rounded-xl border border-royal-gold/25 bg-royal-navy/50 hover:bg-slate-800 transition text-xs text-slate-300 leading-relaxed shadow-sm focus:ring-1 focus:ring-royal-gold backdrop-blur-sm font-medium";
+
+                btn.onclick = () => selectRightMatching(item.id);
+                btn.innerText = item.text;
+                rightCol.appendChild(btn);
+            });
+        }
+
+        function selectLeftMatching(scholarId) {
+            AudioFX.playClick();
+            if (matchState.selectedScholar) {
+                const prev = document.getElementById(`match-left-${matchState.selectedScholar}`);
+                if (prev) prev.classList.remove('border-amber-500', 'bg-amber-950/30');
+            }
+
+            matchState.selectedScholar = scholarId;
+            const current = document.getElementById(`match-left-${scholarId}`);
+            if (current) current.classList.add('border-amber-500', 'bg-amber-950/30');
+
+            document.getElementById('matching-status').innerText = "Tokoh terpilih. Sila cari sumbangannya di lajur kanan.";
+            document.getElementById('matching-status').className = "text-yellow-400 font-semibold";
+
+            evaluateActiveMatch();
+        }
+
+        function selectRightMatching(contributionId) {
+            AudioFX.playClick();
+            if (matchState.selectedContribution) {
+                const prev = document.getElementById(`match-right-${matchState.selectedContribution}`);
+                if (prev) prev.classList.remove('border-amber-500', 'bg-amber-950/30');
+            }
+
+            matchState.selectedContribution = contributionId;
+            const current = document.getElementById(`match-right-${contributionId}`);
+            if (current) current.classList.add('border-amber-500', 'bg-amber-950/30');
+
+            evaluateActiveMatch();
+        }
+
+        function evaluateActiveMatch() {
+            if (!matchState.selectedScholar || !matchState.selectedContribution) return;
+
+            if (matchState.selectedScholar === matchState.selectedContribution) {
+                AudioFX.playSuccess();
+                const matchedId = matchState.selectedScholar;
+                matchState.completedPairs.add(matchedId);
+                appState.completedMatchesCount = matchState.completedPairs.size;
+
+                showToast("Tepat! Padanan tokoh sejarah adalah betul.", "success");
+
+                matchState.selectedScholar = null;
+                matchState.selectedContribution = null;
+
+                initMatchingGame();
+                updateDashboardAnalytics();
+            } else {
+                AudioFX.playError();
+                showToast("Sumbangan tidak sepadan dengan biografi tokoh.", "error");
+
+                const sEl = document.getElementById(`match-left-${matchState.selectedScholar}`);
+                const cEl = document.getElementById(`match-right-${matchState.selectedContribution}`);
+                if (sEl) sEl.classList.remove('border-amber-500', 'bg-amber-950/30');
+                if (cEl) cEl.classList.remove('border-amber-500', 'bg-amber-950/30');
+
+                matchState.selectedScholar = null;
+                matchState.selectedContribution = null;
+                document.getElementById('matching-status').innerText = "Padanan gagal. Sila pilih semula.";
+                document.getElementById('matching-status').className = "text-red-400 font-bold";
+            }
+        }
+
+        // --- STREAMING_CHUNK: Constructing Categorization sorter ---
+        function resetSortingGame() {
+            AudioFX.playClick();
+            appState.sortedItems = { glory: [], decline: [] };
+            appState.selectedItemForTapCategorize = null;
+            document.getElementById('sorting-feedback').innerText = "Sila klasifikasikan semua item.";
+            initSortingGame();
+            showToast("Zon klasifikasi dikosongkan.", "info");
+        }
+
+        function initSortingGame() {
+            const container = document.getElementById('drag-items-container');
+            container.innerHTML = '';
+
+            const allCategorizedIds = [...appState.sortedItems.glory, ...appState.sortedItems.decline].map(i => i.id);
+            const remaining = sortingItemsData.filter(item => !allCategorizedIds.includes(item.id));
+
+            if (remaining.length === 0) {
+                document.getElementById('sorting-feedback').innerText = "Hebat! Semua klasifikasi fakta sejarah diselesaikan dengan betul.";
+                document.getElementById('sorting-feedback').className = "text-xs text-emerald-400 font-bold";
+            } else {
+                document.getElementById('sorting-feedback').innerText = `${remaining.length} fakta belum diisih.`;
+                document.getElementById('sorting-feedback').className = "text-xs text-slate-300 font-medium";
+            }
+
+            remaining.forEach(item => {
+                const el = document.createElement('div');
+                el.id = item.id;
+                el.onclick = (e) => {
+                    e.stopPropagation();
+                    selectItemForTap(item.id);
+                };
+                
+                el.className = "px-4 py-2 bg-royal-dark hover:bg-slate-800 border-2 border-royal-gold/30 text-white rounded-xl text-xs font-semibold cursor-pointer transition shadow-sm hover:scale-105 active:scale-95";
+                
+                if (appState.selectedItemForTapCategorize === item.id) {
+                    el.className += " ring-2 ring-amber-500 bg-amber-950/40";
+                }
+
+                el.innerText = item.text;
+                container.appendChild(el);
+            });
+
+            renderZoneContent('glory');
+            renderZoneContent('decline');
+        }
+
+        function selectItemForTap(itemId) {
+            AudioFX.playClick();
+            appState.selectedItemForTapCategorize = itemId;
+            initSortingGame();
+            showToast("Fakta dipegang. Ketik kotak sasaran di bawah.", "info");
+        }
+
+        function handleZoneTap(zoneKey) {
+            if (!appState.selectedItemForTapCategorize) return;
+            moveItemToZone(appState.selectedItemForTapCategorize, zoneKey);
+            appState.selectedItemForTapCategorize = null;
+        }
+
+        function moveItemToZone(itemId, zoneKey) {
+            const definition = sortingItemsData.find(i => i.id === itemId);
+            if (!definition) return;
+
+            if (definition.category === zoneKey) {
+                AudioFX.playSuccess();
+                appState.sortedItems[zoneKey].push(definition);
+                showToast(`Syabas! '${definition.text}' berjaya diklasifikasikan dengan betul.`, 'success');
+                initSortingGame();
+                updateDashboardAnalytics();
+            } else {
+                AudioFX.playError();
+                showToast(`Klasifikasi salah! Sila analisa implikasi peristiwa sejarah ini semula.`, 'error');
+            }
+        }
+
+        function renderZoneContent(zoneKey) {
+            const zoneContainer = document.getElementById(`drop-content-${zoneKey}`);
+            zoneContainer.innerHTML = '';
+            
+            appState.sortedItems[zoneKey].forEach(item => {
+                const badge = document.createElement('span');
+                badge.className = "px-3 py-1 bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 rounded-lg text-[10px] font-bold shadow-sm";
+                badge.innerText = `✓ ${item.text}`;
+                zoneContainer.appendChild(badge);
+            });
+        }
+
+        // --- STREAMING_CHUNK: Managing MCQ Quiz System ---
+        function resetQuizGame() {
+            AudioFX.playClick();
+            appState.quizCurrentIndex = 0;
+            appState.quizScore = 0;
+            appState.quizSelectedOptionIndex = null;
+            
+            document.getElementById('quiz-board').classList.remove('hidden');
+            document.getElementById('quiz-results-card').classList.add('hidden');
+            
+            initQuizGame();
+        }
+
+        function initQuizGame() {
+            const questionData = quizQuestionsData[appState.quizCurrentIndex];
+            appState.quizSelectedOptionIndex = null;
+
+            document.getElementById('quiz-step-label').innerText = `SOALAN ${appState.quizCurrentIndex + 1} DARI ${quizQuestionsData.length}`;
+            document.getElementById('quiz-score-realtime').innerText = `Skor: ${appState.quizScore}`;
+
+            const pct = ((appState.quizCurrentIndex + 1) / quizQuestionsData.length) * 100;
+            document.getElementById('quiz-progress-line').style.width = `${pct}%`;
+
+            document.getElementById('quiz-question-text').innerText = questionData.question;
+            document.getElementById('quiz-hint-text').innerText = questionData.hint;
+
+            document.getElementById('quiz-rationale-box').classList.add('hidden');
+            document.getElementById('quiz-hint-drawer').classList.add('hidden');
+            document.getElementById('quiz-btn-action').disabled = true;
+
+            const optionsGrid = document.getElementById('quiz-options-grid');
+            optionsGrid.innerHTML = '';
+
+            questionData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border border-royal-gold/20 bg-royal-navy/40 hover:bg-slate-800 transition text-xs font-medium text-slate-100 flex items-start gap-3 group focus:outline-none backdrop-blur-sm";
+                btn.onclick = () => selectQuizOption(idx);
+
+                const alphabet = ['A', 'B', 'C', 'D'][idx];
+                btn.innerHTML = `
+                    <span class="flex-shrink-0 w-6 h-6 rounded-lg bg-royal-dark border border-royal-gold/30 text-royal-gold text-[10px] font-black flex items-center justify-center group-hover:border-white transition">
+                        ${alphabet}
+                    </span>
+                    <span class="flex-grow pt-0.5 leading-relaxed">${opt.text}</span>
+                `;
+
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function selectQuizOption(optionIndex) {
+            if (appState.quizSelectedOptionIndex !== null) return;
+
+            appState.quizSelectedOptionIndex = optionIndex;
+            const questionData = quizQuestionsData[appState.quizCurrentIndex];
+            const choice = questionData.options[optionIndex];
+            const isCorrect = choice.isCorrect;
+
+            if (isCorrect) {
+                AudioFX.playSuccess();
+                appState.quizScore++;
+            } else {
+                AudioFX.playError();
+            }
+
+            const optionsGrid = document.getElementById('quiz-options-grid');
+            const buttons = optionsGrid.children;
+
+            questionData.options.forEach((opt, idx) => {
+                const btn = buttons[idx];
+                const badge = btn.querySelector('span');
+
+                btn.classList.remove('hover:bg-slate-800');
+
+                if (opt.isCorrect) {
+                    btn.className = "w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-950/20 text-emerald-300 text-xs font-semibold flex items-start gap-3";
+                    badge.className = "flex-shrink-0 w-6 h-6 rounded-lg bg-emerald-500 text-slate-900 text-[10px] font-black flex items-center justify-center";
+                } else if (idx === optionIndex) {
+                    btn.className = "w-full text-left p-4 rounded-xl border-2 border-red-500 bg-red-950/20 text-red-300 text-xs font-semibold flex items-start gap-3";
+                    badge.className = "flex-shrink-0 w-6 h-6 rounded-lg bg-red-500 text-white text-[10px] font-black flex items-center justify-center";
+                } else {
+                    btn.style.opacity = '0.3';
+                }
+            });
+
+            const rationaleBox = document.getElementById('quiz-rationale-box');
+            const gradeBadge = document.getElementById('rationale-grade-badge');
+            const text = document.getElementById('quiz-rationale-text');
+
+            rationaleBox.classList.remove('hidden');
+            text.innerText = choice.rationale;
+
+            if (isCorrect) {
+                gradeBadge.innerText = "Tepat";
+                gradeBadge.className = "text-[9px] font-bold px-2 py-0.5 rounded bg-emerald-500 text-royal-deepest uppercase tracking-wide";
+                showToast("Jawapan anda betul!", "success");
+            } else {
+                gradeBadge.innerText = "Salah";
+                gradeBadge.className = "text-[9px] font-bold px-2 py-0.5 rounded bg-red-500 text-white uppercase tracking-wide";
+                showToast("Fakta sejarah kurang tepat.", "error");
+            }
+
+            document.getElementById('quiz-btn-action').disabled = false;
+            document.getElementById('quiz-score-realtime').innerText = `Skor: ${appState.quizScore}`;
+        }
+
+        function toggleQuizHint() {
+            AudioFX.playClick();
+            if (appState.quizSelectedOptionIndex !== null) return;
+            const drawer = document.getElementById('quiz-hint-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function handleQuizNext() {
+            AudioFX.playClick();
+            if (appState.quizCurrentIndex < quizQuestionsData.length - 1) {
+                appState.quizCurrentIndex++;
+                initQuizGame();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-board').classList.add('hidden');
+            document.getElementById('quiz-results-card').classList.remove('hidden');
+
+            document.getElementById('quiz-results-score').innerText = `${appState.quizScore} / ${quizQuestionsData.length}`;
+
+            const msgEl = document.getElementById('quiz-results-feedback');
+            const pct = (appState.quizScore / quizQuestionsData.length) * 100;
+            if (pct >= 80) {
+                msgEl.innerText = "Luar biasa! Pemahaman anda mencapai tahap Terbilang Gred A.";
+                msgEl.className = "text-xs text-emerald-400 font-bold mt-2";
+            } else if (pct >= 50) {
+                msgEl.innerText = "Usaha yang cemerlang! Baca semula nota untuk meningkatkan skor kanda.";
+                msgEl.className = "text-xs text-yellow-300 font-medium mt-2";
+            } else {
+                msgEl.innerText = "Teruskan mengulang kaji warkah sejarah Johor-Riau demi kejayaan gemilang.";
+                msgEl.className = "text-xs text-red-400 font-medium mt-2";
+            }
+
+            updateDashboardAnalytics();
+        }
+
+        // --- STREAMING_CHUNK: Grading KBAT Essay Logic ---
+        const kbatKeywords = {
+            sayong: { id: "kw-sayong", pattern: /(kota\s*sayong|sayong)/gi },
+            kara: { id: "kw-kara", pattern: /(kota\s*kara|kara)/gi },
+            strategi: { id: "kw-strategi", pattern: /(strategi|rancangan|ikhtiar|keputusan|kebijaksanaan)/gi },
+            perpaduan: { id: "kw-perpaduan", pattern: /(perpaduan|rakyat|bersatu|bersama)/gi },
+            portugis: { id: "kw-portugis", pattern: /(portugis|musuh|serangan|ancaman)/gi },
+            kedaulatan: { id: "kw-kedaulatan", pattern: /(kedaulatan|tanah\s*air|negara|warisan)/gi }
+        };
+
+        document.getElementById('kbat-input-text').addEventListener('input', function(e) {
+            const text = e.target.value;
+            const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+            document.getElementById('kbat-char-counter').innerText = `${words} perkataan`;
+
+            Object.keys(kbatKeywords).forEach(key => {
+                const kw = kbatKeywords[key];
+                const element = document.getElementById(kw.id);
+                if (text.match(kw.pattern)) {
+                    element.className = "text-[9px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-bold";
+                } else {
+                    element.className = "text-[9px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-transparent";
+                }
+            });
+        });
+
+        function clearKbat() {
+            AudioFX.playClick();
+            document.getElementById('kbat-input-text').value = '';
+            document.getElementById('kbat-char-counter').innerText = '0 perkataan';
+            document.getElementById('kbat-feedback-card').classList.add('hidden');
+            
+            Object.keys(kbatKeywords).forEach(key => {
+                document.getElementById(kbatKeywords[key].id).className = "text-[9px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-transparent";
+            });
+
+            appState.kbatCompleted = false;
+            appState.kbatScore = 0;
+            updateDashboardAnalytics();
+            showToast("Ulasan KBAT dikosongkan.", "info");
+        }
+
+        function evaluateKbat() {
+            AudioFX.playClick();
+            const text = document.getElementById('kbat-input-text').value.trim();
+            const words = text === '' ? 0 : text.split(/\s+/).length;
+
+            if (words < 12) {
+                AudioFX.playError();
+                showToast("Sila tulis jawapan ulasan KBAT yang lebih terperinci (minima 12 perkataan).", "error");
+                return;
+            }
+
+            let matchedCount = 0;
+            Object.keys(kbatKeywords).forEach(key => {
+                if (text.match(kbatKeywords[key].pattern)) matchedCount++;
+            });
+
+            let finalScore = 1;
+            if (words >= 25 && matchedCount >= 2) finalScore = 2;
+            if (words >= 35 && matchedCount >= 4) finalScore = 3;
+            if (words >= 45 && matchedCount >= 5) finalScore = 4;
+
+            appState.kbatCompleted = true;
+            appState.kbatScore = finalScore;
+
+            const card = document.getElementById('kbat-feedback-card');
+            const badge = document.getElementById('kbat-grade-badge');
+            const feedbackText = document.getElementById('kbat-feedback-message');
+
+            card.classList.remove('hidden');
+            badge.innerText = `${finalScore} / 4 MARKAH`;
+
+            if (finalScore === 4) {
+                AudioFX.playSuccess();
+                badge.className = "px-2.5 py-1 bg-emerald-500 text-royal-deepest font-black text-xs rounded-lg";
+                feedbackText.innerText = "Cemerlang! Huraian kritis anda amat mendalam. Anda berjaya mengaitkan kepentingan memelihara kedaulatan menerusi strategi pemindahan pusat pemerintahan, peranan erat pahlawan maritim Orang Laut, serta kepentingan mengekalkan muafakat rakyat.";
+                showToast("Ulasan KBAT cemerlang penuh dicatatkan!", "success");
+            } else if (finalScore === 3) {
+                AudioFX.playSuccess();
+                badge.className = "px-2.5 py-1 bg-amber-500 text-royal-deepest font-black text-xs rounded-lg";
+                feedbackText.innerText = "Sangat baik! Kebanyakan huraian esei anda menepati skema kriteria sejarah KSSM. Tambahkan lagi sedikit kupasan nilai patriotisme untuk mencapai markah penuh.";
+                showToast("KBAT berjaya direkodkan.", "info");
+            } else {
+                AudioFX.playError();
+                badge.className = "px-2.5 py-1 bg-red-500 text-white font-black text-xs rounded-lg";
+                feedbackText.innerText = "Huraian esei terlalu umum. Gunakan lebih banyak istilah sejarah yang sedia bergaris di bawah untuk membina huraian yang lebih analitikal.";
+                showToast("Esei KBAT direkodkan.", "info");
+            }
+
+            updateDashboardAnalytics();
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // --- STREAMING_CHUNK: App Bootstrapping ---
+        window.onload = function() {
+            switchTab('dashboard');
+            updateDashboardAnalytics();
+        };
+    </script>
+</body>
+</html>
